@@ -10,7 +10,7 @@ PREVIEW = False  # live: allow indexing
 
 NAV = [
   ("Concerts", "concerts.html", [("2027 Concerts", "concerts.html"), ("March 20", "march-20-2027.html"), ("May 1", "may-1-2027.html"), ("What to expect", "concerts.html#plan"), ("MusicFest", "musicfest.html")]),
-  ("The Pavilion", "pavilion.html", [("The vision", "pavilion.html"), ("The site", "pavilion.html#rooted"), ("Progress", "pavilion.html#progress"), ("Help build it", "pavilion.html#build")]),
+  ("Levitt Pavilion", "pavilion.html", [("The vision", "pavilion.html"), ("The site", "pavilion.html#rooted"), ("Progress", "pavilion.html#progress"), ("Help build it", "pavilion.html#build")]),
   ("Levitt Network", "levitt-network.html", []),
   ("Get Involved", "get-involved.html", [("Sponsor", "get-involved.html#sponsor"), ("Volunteer", "get-involved.html?interest=volunteer#connect"), ("Partner with us", "get-involved.html?interest=partner#connect"), ("Donate", "donate.html")]),
   ("About", "about.html", [("Our story", "about.html"), ("Partners", "about.html#partners"), ("Leadership", "about.html#leadership"), ("Contact", "contact.html")]),
@@ -62,7 +62,7 @@ def footer():
         <li><a href="may-1-2027.html">May 1</a></li>
         <li><a href="musicfest.html">MusicFest</a></li></ul></div>
       <div><h2>Explore</h2><ul>
-        <li><a href="pavilion.html">The Pavilion</a></li>
+        <li><a href="pavilion.html">Levitt Pavilion</a></li>
         <li><a href="about.html#partners">Our Partners</a></li>
         <li><a href="levitt-network.html">Levitt Network</a></li>
         <li><a href="get-involved.html">Get Involved</a></li>
@@ -84,10 +84,10 @@ def footer():
 PROMPTS = {
   "home": ("Be first to know who&rsquo;s playing.", "Lineups, concert details and news from Levitt Houston. A few emails a season."),
   "concerts": ("Get the lineup first.", "Artist announcements and show day details, straight to your inbox."),
-  "pavilion": ("Follow the pavilion&rsquo;s progress.", "Milestones, design updates and ways to help as the permanent home comes together."),
+  "pavilion": ("Follow our progress.", "Milestones, design updates and ways to help as the permanent home comes together."),
   "get-involved": ("Stay in the loop.", "Volunteer calls, community news and concert updates. A few emails a season."),
   "musicfest": ("Keep the music going.", "Concert news, community stories and what&rsquo;s next for free music at Willow Waterhole."),
-  "contact": ("Stay connected.", "Concerts, volunteer opportunities and pavilion news from Levitt Houston."),
+  "contact": ("Stay connected.", "Concerts, volunteer opportunities and planning news from Levitt Houston."),
 }
 def signup(src):
     h, p = PROMPTS.get(src, ("Be first to know who&rsquo;s playing.", "Artist announcements and concert details for this show."))
@@ -186,7 +186,7 @@ def page(fname, title, desc, body, schema=None, image="images/mf-sunset-stage-pe
     open(fname, "w").write(keep_sentences(add_dims(html)))
 
 INTERESTS = [("general", "General question"), ("volunteer", "Volunteering"), ("sponsor", "Sponsoring a concert"),
-             ("partner", "Community or school partnership"), ("pavilion", "Permanent pavilion"), ("media", "Media")]
+             ("partner", "Community or school partnership"), ("pavilion", "Levitt Pavilion Houston"), ("media", "Media")]
 def form(src, default="general", button="Send"):
     opts = "".join(f'<option value="{v}"{" selected" if v == default else ""}>{l}</option>' for v, l in INTERESTS)
     return f'''<form class="lh-form" data-source="{src}" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="_gotcha" novalidate>
@@ -218,17 +218,20 @@ FALL_CARDS = '<div class="fall-card fall-row"><div><p class="fall-tag">Fall 2027
 
 PARTNERS = [
     ("Site and development partner", "Southwest Houston Redevelopment Authority (TIRZ 20)",
-     "Acquired the Gasmer property and is leading planning and development of the broader site that will include Levitt Houston&rsquo;s future home."),
+     "Acquired the Gasmer Site and is leading planning and development of the broader site that will include Levitt Houston&rsquo;s future home."),
     ("National partner", "Levitt Family Foundation",
      "Provides the Levitt model, national expertise and ongoing support for bringing free outdoor music to Houston."),
-    ("City partner", "City of Houston",
-     "Longtime public partner helping advance Levitt Houston and the permanent pavilion at Willow Waterhole."),
     ("Greenway partner", "Willow Waterhole Greenspace Conservancy",
      "Steward of Willow Waterhole Greenway and longtime partner in MusicFest and community programming."),
     ("Community partner", "Brays Oaks Management District",
      "Supports the surrounding Brays Oaks community and efforts that strengthen Willow Waterhole as a regional destination."),
 ]
-PARTNER_CARDS = "".join(f'<div class="card"><p class="role">{r}</p><h3>{n}</h3><p>{d}</p></div>' for r, n, d in PARTNERS)
+# Recognized on About for its role in the journey; left off the forward-looking partner tiles.
+HISTORIC = [
+    ("Founding public partner", "City of Houston",
+     "Helped launch the effort to bring a Levitt Pavilion to Willow Waterhole and supported its early years."),
+]
+PARTNER_CARDS = "".join(f'<div class="card"><p class="role">{r}</p><h3>{n}</h3><p>{d}</p></div>' for r, n, d in PARTNERS + HISTORIC)
 PARTNER_NAMES = "".join(f"<li>{n}</li>" for _, n, _ in PARTNERS)
 
 # ============================== HOME ==============================
@@ -282,12 +285,12 @@ home = f'''
 
 <section aria-labelledby="home-pav">
   <div class="wrap split">
-    <figure><img class="portrait" src="images/site-derrick-foliage.jpg" alt="The historic Gasmer derrick and storage tanks at dusk, with fall color in the foreground" loading="lazy" style="object-position:center 22%"><figcaption>The Gasmer derrick on the former Shell property.</figcaption></figure>
+    <figure><img class="portrait" src="images/site-derrick-foliage.jpg" alt="The historic derrick and storage tanks at dusk, with fall color in the foreground" loading="lazy" style="object-position:center 22%"><figcaption>The historic Shell derrick on the Gasmer Site.</figcaption></figure>
     <div>
       <p class="kicker">What comes next</p>
       <h2 id="home-pav">The future home of Levitt Houston is taking shape.</h2>
-      <p class="lede">A major step forward came in 2026 with the acquisition of the 17 acre former Shell Gasmer property. With the site now secured, planning can move forward for a new gateway to Willow Waterhole, anchored by the permanent Levitt Pavilion. The property will bring together live music, gathering space, trails and connections to the Greenway.</p>
-      <div class="btn-row"><a class="btn btn-navy" href="pavilion.html">Explore the pavilion</a></div>
+      <p class="lede">A major step forward came in 2026 with the acquisition of the 17 acre Gasmer Site, Shell&rsquo;s former research property. With the site now secured, planning can move forward for a new gateway to Willow Waterhole, anchored by the permanent Levitt Pavilion. The site will bring together live music, gathering space, trails and connections to the Greenway.</p>
+      <div class="btn-row"><a class="btn btn-navy" href="pavilion.html">Explore our future home</a></div>
     </div>
   </div>
 </section>
@@ -297,11 +300,11 @@ home = f'''
     <h2 id="home-net">Part of something much bigger.</h2>
     <p class="lede">Levitt Houston is locally led and supported by the Levitt Family Foundation, part of a national movement using free live music to strengthen communities.</p>
     <div class="proof proof-3">
-      <div><h3>National scale</h3><p>In 2026, the Levitt Family Foundation is supporting more than 1,000 free concerts in 100+ towns and cities across the country.</p></div>
+      <div><h3>National scale</h3><p>The Levitt Family Foundation supports more than 1,000 free concerts a year in 100+ towns and cities across the country.</p></div>
       <div><h3>A proven model</h3><p>Free concerts, paid professional artists and a lawn people return to all season.</p></div>
       <div><h3>Built here in Houston</h3><p>Local leadership, local partners and a community already brought together by more than a decade of MusicFest at Willow Waterhole.</p></div>
     </div>
-    <div class="btn-row"><a class="btn btn-navy" href="levitt-network.html">Explore the Levitt Network</a><a class="btn btn-ghost" href="about.html#partners">Meet our partners</a></div>
+    <div class="btn-row"><a class="btn btn-navy" href="levitt-network.html">Explore the Levitt network</a><a class="btn btn-ghost" href="about.html#partners">Meet our partners</a></div>
   </div>
 </section>
 
@@ -529,7 +532,7 @@ POSSIBLE = [
 possible = "".join(f'<div class="{c}"><h3>{t}</h3><p>{d}</p></div>' for c, t, d in POSSIBLE)
 def _pname(n):
     if "(TIRZ 20)" in n:
-        return n.replace(" (TIRZ 20)", "") + " (TIRZ 20)"
+        return n.replace("Authority (TIRZ 20)", "Authority&nbsp;(TIRZ&nbsp;20)")
     return n
 partner_names = "".join(f'<li><span class="role">{r.replace(" partner", "")}</span>{_pname(n)}</li>' for r, n, _ in PARTNERS)
 
@@ -537,7 +540,7 @@ pav = f'''
 <section class="hero hero-split">
   <div class="wrap">
     <div>
-      <p class="kicker">Future pavilion vision</p>
+      <p class="kicker">Levitt Pavilion Houston</p>
       <h1>A permanent home for free live music.</h1>
       <p class="lede">The concert series begins in 2027. The future Levitt Pavilion will give the music a permanent home designed for artists, audiences and community beside Willow Waterhole Greenway in Southwest Houston.</p>
       <div class="btn-row"><a class="btn btn-white" href="#build">Help build the home for it</a><a class="btn btn-ghost-light" href="#progress">Progress</a></div>
@@ -552,7 +555,7 @@ pav = f'''
     <h2 id="what">Music, nature and community together.</h2>
     <p class="lede">Levitt Pavilions pair a professional covered stage with an open lawn, built for free concerts close to home and full of neighbors.</p>
     <div class="features features-3">
-      <div><h3>Free concerts</h3><p>Professional artists. Up to 40 free concerts a year.</p></div>
+      <div><h3>Free concerts</h3><p>Professional artists. 40 to 50 free concerts a year.</p></div>
       <div><h3>Your spot on the lawn</h3><p>Blanket or chair, up front or way back. Every spot works.</p></div>
       <div><h3>Room for kids</h3><p>Space to run, tumble and play on the grass.</p></div>
       <div><h3>Room to dance</h3><p>Space up front for anyone who can&rsquo;t sit still.</p></div>
@@ -577,14 +580,14 @@ pav = f'''
   <div class="wrap">
     <p class="kicker">Starting now</p>
     <h2 id="preview">Every show is a preview of what is coming.</h2>
-    <p class="lede">The 2027 concert series starts building the Levitt experience before the pavilion is built: professional music, an open lawn, neighbors together and new audiences growing show by show.</p>
+    <p class="lede">The 2027 concert series starts building the Levitt experience before Levitt Pavilion Houston is built: professional music, an open lawn, neighbors together and new audiences growing show by show.</p>
     <a class="btn btn-white" href="concerts.html">2027 concert series</a>
   </div>
 </section>
 
 <section aria-labelledby="rooted">
   <div class="wrap split">
-    <figure><img class="square" src="images/site-derrick-lake.jpg" alt="The historic Gasmer oil derrick seen across a lake at Willow Waterhole at dusk" loading="lazy"><figcaption>The derrick across the water at Willow Waterhole.</figcaption></figure>
+    <figure><img class="square" src="images/site-derrick-lake.jpg" alt="The historic derrick seen across a lake at Willow Waterhole at dusk" loading="lazy"><figcaption>The derrick across the water at Willow Waterhole.</figcaption></figure>
     <div>
       <p class="kicker">The site</p>
       <h2 id="rooted">A Houston landmark with a new purpose.</h2>
@@ -599,12 +602,12 @@ pav = f'''
     <h2 id="prog">How we got here.</h2>
     <ol class="timeline">
       <li><span class="yr">2012</span><h3>Willow Waterhole selected for Levitt Houston</h3><p>After a Houston site search, the Levitt Family Foundation and City of Houston select Willow Waterhole as the future home of a Levitt Pavilion.</p></li>
-      <li><span class="yr">2019</span><h3>Gasmer becomes the future site</h3><p>The former Shell property creates a new opportunity beside the Greenway.</p></li>
-      <li><span class="yr">2026</span><h3>A major public milestone</h3><p>Southwest Houston Redevelopment Authority (TIRZ 20) completes its purchase of the 17 acre Gasmer property, clearing the way for master planning and development of the broader site.</p></li>
+      <li><span class="yr">2019</span><h3>The Gasmer Site becomes the future home</h3><p>The former Shell property creates a new opportunity beside the Greenway.</p></li>
+      <li><span class="yr">2026</span><h3>A major public milestone</h3><p>Southwest Houston Redevelopment Authority (TIRZ 20) completes its purchase of the 17 acre Gasmer Site, clearing the way for master planning and development of the broader site.</p></li>
       <li class="now"><span class="yr">2027</span><h3>The concert series begins</h3><p>Free concerts start while planning, design and fundraising continue.</p></li>
     </ol>
     <div class="qa">
-      <h3>When will the Pavilion open?</h3>
+      <h3>When will Levitt Pavilion Houston open?</h3>
       <p>A final opening date has not yet been set. With the site now secured, the next steps include master planning, design, fundraising and construction. In the meantime, Levitt Houston is bringing free concerts to Willow Waterhole beginning in 2027.</p>
     </div>
   </div>
@@ -621,15 +624,15 @@ pav = f'''
 <section class="dark build-cta" id="build" aria-labelledby="bh">
   <div class="wrap">
     <img class="cta-mark" src="images/Logos/levitt-houston-mark-concept-white.png" alt="" width="120">
-    <p class="kicker">Support the pavilion</p>
+    <p class="kicker">Major gifts</p>
     <h2 id="bh">Help build the home for it.</h2>
-    <p class="lede">Major gifts toward the permanent pavilion begin with a conversation. Individuals, families, foundations and companies can all be part of what comes next.</p>
-    <div class="btn-row"><a class="btn btn-white" href="contact.html?interest=pavilion#connect">Talk with us about the pavilion</a><a class="btn btn-ghost-light" href="donate.html">Donate to free concerts</a></div>
+    <p class="lede">Gifts toward Levitt Pavilion Houston begin with a conversation. Individuals, families, foundations and companies can all be part of what comes next.</p>
+    <div class="btn-row"><a class="btn btn-white" href="contact.html?interest=pavilion#connect">Talk with us about giving</a><a class="btn btn-ghost-light" href="donate.html">Donate to free concerts</a></div>
   </div>
 </section>
 {signup("pavilion")}
 '''
-page("pavilion.html", "The Pavilion | Levitt Pavilion Houston",
+page("pavilion.html", "Our Future Home | Levitt Pavilion Houston",
      "Plans are moving forward for a permanent Levitt Pavilion beside Willow Waterhole Greenway in Southwest Houston. Every show is a preview of what is coming.",
      pav, image="images/pavilion-concept.jpg")
 
@@ -645,13 +648,13 @@ VENUES = [("levitt-arlington", "Levitt Pavilion Arlington", "Arlington, Texas", 
           ("levitt-dayton", "Levitt Pavilion Dayton", "Dayton, Ohio", "A downtown lawn where free live music brings the whole city together.", "https://levittdayton.org"),
           ("levitt-denver", "Levitt Pavilion Denver", "Denver, Colorado", "Audiences gather for free outdoor music at Ruby Hill Park.", "https://levittdenver.org"),
           ("levitt-siouxfalls", "Levitt Shell Sioux Falls", "Sioux Falls, South Dakota", "Free concerts bring the community together in the heart of Sioux Falls.", "https://www.levittsiouxfalls.org"),
-          ("levitt-steelstacks", "Levitt Pavilion SteelStacks", "Bethlehem, Pennsylvania", "Free music beneath the historic blast furnaces at the SteelStacks arts campus.", "https://www.levitt.org/bethlehem"),
+          ("levitt-steelstacks", "Levitt Pavilion SteelStacks", "Bethlehem, Pennsylvania", "Free music beneath the historic blast furnaces at the SteelStacks arts campus.", "https://www.artsquest.org/where-we-are/levitt-pavilion-steelstacks/"),
           ("levitt-westport", "Levitt Pavilion Westport", "Westport, Connecticut", "The original Levitt Pavilion, bringing music to the Saugatuck riverfront since 1974.", "https://levittpavilion.com")]
-DEV = [("levitt-sanjose-rendering", "Levitt Pavilion San Jose", "San Jose, California", "Pop up concerts since 2022, with a permanent pavilion planned for St. James Park.", "Rendering of the future Levitt Pavilion San Jose"),
+DEV = [("levitt-sanjose-rendering", "Levitt Pavilion San Jose", "San Jose, California", "Pop up concerts since 2022, with a permanent Levitt venue planned for St. James Park.", "Rendering of the future Levitt Pavilion San Jose"),
        ("levitt-neworleans", "Levitt Pavilion New Orleans", "New Orleans, Louisiana", "A future Levitt venue planned for Armstrong Park, the heart of the city&rsquo;s music heritage.", "Armstrong Park in New Orleans, future home of a Levitt venue"),
-       ("pavilion-concept", "Levitt Pavilion Houston", "Houston, Texas", "Free concerts begin in 2027 at Willow Waterhole while plans for the permanent pavilion move forward.", "Concept illustration of the future Levitt Pavilion Houston")]
+       ("pavilion-concept", "Levitt Pavilion Houston", "Houston, Texas", "Free concerts begin in 2027 at Willow Waterhole while planning for the permanent venue moves forward.", "Concept illustration of the future Levitt Pavilion Houston")]
 venues = "".join(f'<div class="venue"><img src="images/{i}.jpg" alt="{n}, free outdoor concerts on an open lawn" loading="lazy"><h3>{n}</h3><p class="where">{w}</p><p>{d}</p><a href="{u}">Official site</a></div>' for i, n, w, d, u in VENUES)
-dev = "".join(f'<div class="venue dev"><img src="images/{i}.jpg" alt="{a}" loading="lazy"><h3>{n}</h3><p class="where">{w}</p><p>{d}</p>{"<a href=\"pavilion.html\">Our pavilion plans</a>" if "Houston" in n else ""}</div>' for i, n, w, d, a in DEV)
+dev = "".join(f'<div class="venue dev"><img src="images/{i}.jpg" alt="{a}" loading="lazy"><h3>{n}</h3><p class="where">{w}</p><p>{d}</p>{"<a href=\"pavilion.html\">Our future home</a>" if "Houston" in n else ""}</div>' for i, n, w, d, a in DEV)
 
 net = f'''
 <section class="hero hero-split">
@@ -700,7 +703,7 @@ net = f'''
       <h2 id="hp">Bringing the Levitt model to Houston.</h2>
       <p class="lede">Levitt Houston brings a nationally proven model for free outdoor music to Willow Waterhole, shaped by the people, music and character of Southwest Houston.</p>
       <p>We&rsquo;re starting with a recurring concert series in 2027 while continuing the work toward a permanent Levitt Pavilion. Each concert helps build the audience, partnerships and community support for what comes next.</p>
-      <div class="btn-row"><a class="btn btn-white" href="pavilion.html">Explore Houston&rsquo;s pavilion plans</a></div>
+      <div class="btn-row"><a class="btn btn-white" href="pavilion.html">Explore our future home</a></div>
     </div>
   </div>
 </section>
@@ -717,7 +720,7 @@ net = f'''
   <div class="wrap">
     <p class="kicker">In development</p>
     <h2 id="dev">Houston is not building alone.</h2>
-    <p class="lede">Houston is one of several communities presenting free Levitt concerts while working toward a permanent pavilion.</p>
+    <p class="lede">Houston is one of several communities presenting free Levitt concerts while working toward a permanent Levitt venue.</p>
     <div class="grid g3">{dev}</div>
     <div class="btn-row"><a class="btn btn-ghost" href="https://levitt.org">levitt.org</a></div>
   </div>
@@ -832,10 +835,10 @@ don = f'''
 
 <section aria-labelledby="home-for-it">
   <div class="wrap">
-    <p class="kicker">The permanent pavilion</p>
-    <h2 id="home-for-it">Interested in supporting the permanent pavilion?</h2>
-    <p class="lede">Major gifts toward the permanent Levitt Pavilion begin with a conversation. We&rsquo;d be glad to share current plans.</p>
-    <div class="btn-row"><a class="btn btn-navy" href="contact.html?interest=pavilion#connect">Talk with us about the pavilion</a><a class="btn btn-ghost" href="pavilion.html">Pavilion plans</a></div>
+    <p class="kicker">Major gifts</p>
+    <h2 id="home-for-it">Interested in supporting Levitt Pavilion Houston?</h2>
+    <p class="lede">Gifts toward the permanent Levitt Pavilion begin with a conversation. We&rsquo;d be glad to share current plans.</p>
+    <div class="btn-row"><a class="btn btn-navy" href="contact.html?interest=pavilion#connect">Talk with us about giving</a><a class="btn btn-ghost" href="pavilion.html">See our future home</a></div>
   </div>
 </section>
 
@@ -871,7 +874,7 @@ roster = "".join(f"<li>{n}<span>{t}</span></li>" for n, t in OFFICERS) + "".join
 about = f'''
 <section class="hero-place" aria-labelledby="ah1">
   <div class="place-photo">
-    <div class="place-img"><img src="images/site-gasmer-panorama.jpg" alt="Morning light over the former Shell Gasmer property, with the historic derrick and white storage tanks on the horizon" fetchpriority="high"></div>
+    <div class="place-img"><img src="images/site-gasmer-panorama.jpg" alt="Morning light over the Gasmer Site, the former Shell research property, with the historic derrick and white storage tanks on the horizon" fetchpriority="high"></div>
     <div class="wrap">
       <p class="kicker">About Levitt Houston</p>
       <h1 id="ah1">A Houston home for music and community.</h1>
@@ -882,13 +885,13 @@ about = f'''
 
 <section aria-labelledby="story">
   <div class="wrap split">
-    <figure><img src="images/mf-crowd-dancing-derrick.jpg" alt="Neighbors dancing on the lawn at MusicFest, with the Gasmer derrick in the distance" loading="lazy"><figcaption>MusicFest at Willow Waterhole. Photo: &copy; Steve N. Magoon.</figcaption></figure>
+    <figure><img src="images/mf-crowd-dancing-derrick.jpg" alt="Neighbors dancing on the lawn at MusicFest, with the historic derrick in the distance" loading="lazy"><figcaption>MusicFest at Willow Waterhole. Photo: &copy; Steve N. Magoon.</figcaption></figure>
     <div>
     <p class="kicker">Our story</p>
     <h2 id="story">Building community through music.</h2>
     <p class="lede">Since 2012, MusicFest has brought local artists, families and neighbors together for free live music at Willow Waterhole.</p>
     <p>That experience in producing concerts, building partnerships and bringing people together on the lawn is the foundation for today&rsquo;s Levitt Houston and the recurring concert series beginning in 2027.</p>
-    <div class="btn-row"><a class="btn btn-ghost" href="musicfest.html">The MusicFest story</a><a class="btn btn-ghost" href="pavilion.html">The pavilion</a></div>
+    <div class="btn-row"><a class="btn btn-ghost" href="musicfest.html">The MusicFest story</a><a class="btn btn-ghost" href="pavilion.html">Our future home</a></div>
     </div>
   </div>
 </section>
@@ -897,11 +900,11 @@ about = f'''
   <div class="wrap">
     <p class="kicker">Who we are</p>
     <h2 id="who">A Houston nonprofit building Levitt here.</h2>
-    <p class="lede">Friends of Levitt Pavilion Houston is the local nonprofit responsible for bringing the Levitt model to Houston. We produce free music, build local support, lead planning for the permanent pavilion and work with public and community partners to move the effort forward.</p>
+    <p class="lede">Friends of Levitt Pavilion Houston is the local nonprofit responsible for bringing the Levitt model to Houston. We produce free music, build local support, lead planning for the permanent Levitt Pavilion and work with public and community partners to move the effort forward.</p>
     <div class="grid g4">
       <div class="card card-green"><h3>Locally led</h3><p>A volunteer Houston board sets direction, raises support and stewards the organization.</p></div>
       <div class="card card-green"><h3>Proven on the lawn</h3><p>More than a decade of MusicFest gives us real experience producing free outdoor music at Willow Waterhole.</p></div>
-      <div class="card card-green"><h3>Building the permanent home</h3><p>Levitt Houston is leading the planning and fundraising for a permanent pavilion beside Willow Waterhole Greenway.</p></div>
+      <div class="card card-green"><h3>Building the permanent home</h3><p>Levitt Houston is leading the planning and fundraising for the permanent Levitt Pavilion beside Willow Waterhole Greenway.</p></div>
       <div class="card card-green"><h3>Part of the Levitt network</h3><p>Part of a national network built around free professional music, welcoming public spaces and community connection, supported by the Levitt Family Foundation.</p></div>
     </div>
     <div class="btn-row"><a class="btn btn-navy" href="levitt-network.html">Explore the Levitt network</a></div>
@@ -976,7 +979,7 @@ contact = f'''
 {signup("contact")}
 '''
 page("contact.html", "Contact | Levitt Pavilion Houston",
-     "Contact Levitt Pavilion Houston about concerts, volunteering, sponsorship, partnerships or the permanent pavilion.", contact, image="images/ww-heron.jpg")
+     "Contact Levitt Pavilion Houston about concerts, volunteering, sponsorship, partnerships or supporting Levitt Pavilion Houston.", contact, image="images/ww-heron.jpg")
 
 nf = '''
 <section class="hero"><div class="wrap"><img src="images/Logos/levitt-houston-mark-concept-white.png" alt="" style="width:110px;margin-bottom:24px"><p class="kicker">Page not found</p><h1>That page took a different stage.</h1>
