@@ -637,12 +637,8 @@ page("pavilion.html", "Our Future Home | Levitt Pavilion Houston",
      pav, image="images/pavilion-concept.jpg")
 
 # ============================== LEVITT NETWORK ==============================
-# Drop the Levitt Foundation logo (white or light version for navy) at this path and rebuild.
-LEVITT_LOGO = "images/Logos/levitt-foundation-logo.png"
-if os.path.exists(LEVITT_LOGO):
-    LEVITT_PANEL = f'<figure class="mark-panel levitt-logo"><img src="{LEVITT_LOGO}" alt="Levitt Family Foundation"><figcaption>Part of the Levitt network</figcaption></figure>'
-else:
-    LEVITT_PANEL = '<figure class="mark-panel"><img src="images/Logos/levitt-houston-mark-concept-white.png" alt="Levitt Pavilion Houston mark"><figcaption>Part of the Levitt network</figcaption></figure>'
+# Network panel photo (Dec 2026). Swap for the official Levitt logo once approved by the Foundation.
+LEVITT_PANEL = '<figure><img src="images/levitt-siouxfalls-night.jpg" alt="A band plays under stage lights to a crowd at Levitt Shell Sioux Falls" loading="lazy"><figcaption>Concert night at Levitt Shell Sioux Falls, part of the national Levitt network.</figcaption></figure>'
 
 VENUES = [("levitt-arlington", "Levitt Pavilion Arlington", "Arlington, Texas", "Free concerts fill a downtown gathering place in North Texas.", "https://levittpavilionarlington.org"),
           ("levitt-dayton", "Levitt Pavilion Dayton", "Dayton, Ohio", "A downtown lawn where free live music brings the whole city together.", "https://levittdayton.org"),
